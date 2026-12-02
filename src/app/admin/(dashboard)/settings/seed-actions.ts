@@ -371,9 +371,9 @@ export async function seedDemoData(): Promise<void> {
   await supabase
     .from("site_settings")
     .update({
-      contact_email: "zach@prymeteams.co",
+      contact_email: "zach@prymeteams.com",
       domain: "prymeteams.com",
-      office_location: "Remote-first · US + PK delivery hubs",
+      office_location: "",
       buy_out_terms:
         "Team buy-out available after 6 months of continuous placement; terms quoted per role.",
       phone: "+1 (555) 014-2000",

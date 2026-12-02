@@ -1,5 +1,12 @@
+/** Public contact emails shown in footer / CTAs. */
+export const CONTACT_EMAILS = [
+  "zach@prymeteams.com",
+  "frank@prymeteams.com",
+] as const;
+
 export type SiteSettingsPublic = {
   contactEmail: string;
+  contactEmails: readonly string[];
   domain: string;
   officeLocation: string;
   buyOutTerms: string;
@@ -20,9 +27,10 @@ export type CallSettings = {
 export type PublicSiteBundle = SiteSettingsPublic & { call: CallSettings };
 
 export const DEFAULT_SITE_SETTINGS: SiteSettingsPublic = {
-  contactEmail: "zach@prymeteams.co",
-  domain: "[YOUR DOMAIN]",
-  officeLocation: "[OFFICE LOCATION]",
+  contactEmail: CONTACT_EMAILS[0],
+  contactEmails: CONTACT_EMAILS,
+  domain: "prymeteams.com",
+  officeLocation: "",
   buyOutTerms: "[BUY-OUT TERMS]",
   discoveryUrl: "/request?intent=discovery",
 };
@@ -65,7 +73,8 @@ export function normalizeSettings(
   }> | null,
 ): PublicSiteBundle {
   return {
-    contactEmail: resolved(row?.contact_email, DEFAULT_SITE_SETTINGS.contactEmail),
+    contactEmail: CONTACT_EMAILS[0],
+    contactEmails: CONTACT_EMAILS,
     domain: resolved(row?.domain, DEFAULT_SITE_SETTINGS.domain),
     officeLocation: resolved(
       row?.office_location,
