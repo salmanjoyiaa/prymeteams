@@ -87,6 +87,117 @@ header nav > a:first-child{
   cursor:pointer;
 }
 
+/* Staffic-style site footer */
+.pt-site-footer{
+  position:relative;
+  border-top:1px solid rgba(238,241,247,0.08);
+  overflow:hidden;
+  background:
+    linear-gradient(180deg, transparent 0%, rgba(46,230,160,0.03) 100%),
+    #07090F;
+}
+.pt-footer-inner{
+  position:relative;
+  max-width:var(--pt-container, 1240px);
+  margin:0 auto;
+  padding:48px var(--pt-page-padding, 32px) 120px;
+  z-index:1;
+}
+.pt-footer-top{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px 32px;
+}
+.pt-footer-copy{
+  color:#6B7385;
+  font-size:12px;
+  letter-spacing:0.02em;
+  line-height:1.4;
+}
+.pt-footer-meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:0 2px;
+}
+.pt-footer-email-wrap{
+  display:inline-flex;
+  align-items:center;
+  gap:0 2px;
+}
+.pt-footer-sep{
+  color:#3A4254;
+  font-size:12px;
+  padding:0 8px;
+  user-select:none;
+}
+.pt-footer-meta a{
+  color:#9AA3B5;
+  font-size:12px;
+  letter-spacing:0.01em;
+  text-decoration:none;
+  transition:color 160ms var(--pt-ease-out, ease);
+}
+.pt-footer-meta a:hover{
+  color:#EEF1F7;
+}
+.pt-footer-rule{
+  height:0;
+  border:0;
+  border-top:1px solid rgba(238,241,247,0.08);
+  margin:22px 0 28px;
+}
+.pt-footer-nav{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  column-gap:28px;
+  row-gap:12px;
+  max-width:100%;
+}
+.pt-footer-nav a{
+  color:#C3CADA;
+  font-size:14px;
+  font-weight:500;
+  letter-spacing:0.01em;
+  text-decoration:none;
+  transition:color 160ms var(--pt-ease-out, ease);
+}
+.pt-footer-nav a:hover{
+  color:#EEF1F7;
+}
+.pt-footer-watermark{
+  position:absolute;
+  left:50%;
+  bottom:-0.22em;
+  transform:translateX(-50%);
+  width:100%;
+  max-width:var(--pt-container, 1240px);
+  padding:0 var(--pt-page-padding, 32px);
+  box-sizing:border-box;
+  font-family:var(--head), Archivo, system-ui, sans-serif;
+  font-weight:900;
+  font-size:clamp(96px, 22vw, 220px);
+  line-height:0.8;
+  letter-spacing:-0.06em;
+  text-align:left;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(46,230,160,0.14);
+  text-stroke:1px rgba(46,230,160,0.14);
+  opacity:0.9;
+  pointer-events:none;
+  user-select:none;
+  white-space:nowrap;
+  overflow:hidden;
+  z-index:0;
+}
+
 /* Nav */
 .pt-nav{
   position:relative;

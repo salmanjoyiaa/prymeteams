@@ -88,9 +88,9 @@
     padding-right: 28px !important;
   }
 
-  footer > div:first-child {
-    padding-top: 64px !important;
-    padding-bottom: 48px !important;
+  .pt-footer-inner {
+    padding-top: 48px;
+    padding-bottom: 64px;
   }
 }
 
@@ -416,19 +416,44 @@
   }
 
   /* Footer */
-  footer > div:first-child {
-    padding: 40px 20px 32px !important;
-    gap: 28px !important;
+  .pt-footer-inner {
+    padding: 36px 20px 88px;
   }
 
-  footer > div:last-child {
-    padding: 0 20px 32px !important;
+  .pt-footer-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
   }
 
-  footer a {
+  .pt-footer-meta {
+    row-gap: 4px;
+  }
+
+  .pt-footer-sep {
+    padding: 0 6px;
+  }
+
+  .pt-footer-rule {
+    margin: 18px 0 22px;
+  }
+
+  .pt-footer-nav {
+    column-gap: 20px;
+    row-gap: 8px;
+  }
+
+  .pt-footer-nav a,
+  .pt-footer-meta a {
     min-height: 40px;
     display: inline-flex;
     align-items: center;
+  }
+
+  .pt-footer-watermark {
+    padding: 0 20px;
+    font-size: clamp(72px, 28vw, 120px);
+    -webkit-text-stroke: 1px rgba(46, 230, 160, 0.12);
   }
 
   /* Ticker */

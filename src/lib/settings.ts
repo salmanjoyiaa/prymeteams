@@ -4,6 +4,12 @@ export const CONTACT_EMAILS = [
   "frank@prymeteams.com",
 ] as const;
 
+/** Display form with capital first letter; keep mailto hrefs lowercase. */
+export function formatContactEmailDisplay(email: string) {
+  if (!email) return email;
+  return email.charAt(0).toUpperCase() + email.slice(1);
+}
+
 export type SiteSettingsPublic = {
   contactEmail: string;
   contactEmails: readonly string[];

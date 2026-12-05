@@ -3,7 +3,7 @@
  * Preserves: Admin footer link, MobileNav, CallController (handoff v2 call FAB).
  */
 import type { CSSProperties } from "react";
-import type { PublicSiteBundle } from "@/lib/settings";
+import { formatContactEmailDisplay, type PublicSiteBundle } from "@/lib/settings";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { LiveClock } from "@/components/home/LiveClock";
 import { MobileNav } from "@/components/home/MobileNav";
@@ -402,7 +402,7 @@ export function HomePage({ settings }: { settings: PublicSiteBundle }) {
 <a href="/request?intent=discovery" className="pt-btn" style={{background: "#07090F", color: "#EEF1F7", padding: "22px 36px", textDecoration: "none", fontWeight: "800", fontSize: "18px", borderRadius: "14px", fontFamily: "var(--head)"}}>Book a discovery call →</a>
 <span data-pt-if data-when="open"><a href="#" data-tel className="pt-btn" style={{display: "flex", alignItems: "center", gap: "10px", color: "#07090F", textDecoration: "none", fontFamily: "var(--head)", fontWeight: "800", fontSize: "18px", padding: "20px 34px", border: "2px solid #07090F", borderRadius: "14px"}}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#07090F" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>Call <span data-text="phone">[PHONE NUMBER]</span></a><span style={{fontSize: "15px", color: "#12241C"}}><span style={{fontWeight: "700"}}>A real human answers</span> · <span data-text="hoursLabel">Mon–Fri · 9am–6pm ET</span></span><span style={{fontSize: "15px", color: "#12241C", maxWidth: "340px", lineHeight: "1.5"}}><span style={{fontWeight: "700"}}>Secret Password:</span> say <span style={{fontStyle: "italic"}}>“Guess what? I hate pineapple on pizza too.”</span></span></span><span data-pt-if data-when="after"><span style={{fontSize: "16px", fontWeight: "700", color: "#07090F"}}>Can't sleep? Neither can we. Let's talk business.</span><a href="#" data-tel className="pt-btn" style={{display: "flex", alignItems: "center", gap: "10px", color: "#07090F", textDecoration: "none", fontFamily: "var(--head)", fontWeight: "800", fontSize: "18px", padding: "20px 34px", border: "2px solid #07090F", borderRadius: "14px"}}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#07090F" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg>Call <span data-text="afterPhone">[AFTER-HOURS NUMBER]</span></a><span style={{fontSize: "15px", color: "#12241C", maxWidth: "340px", lineHeight: "1.5"}}><span style={{fontWeight: "700"}}>Secret Password:</span> say <span style={{fontStyle: "italic"}}>“I think Ross and Rachel were on a break.”</span> We'll know you're one of us.</span></span>
 <span style={{fontSize: "15px", color: "#12241C", display: "flex", flexDirection: "column", gap: "4px"}}>Or email {settings.contactEmails.map((email) => (
-<a key={email} href={`mailto:${email}`} style={{color: "#07090F", fontWeight: "700", textDecoration: "none"}}>{email}</a>
+<a key={email} href={`mailto:${email}`} style={{color: "#07090F", fontWeight: "700", textDecoration: "none"}}>{formatContactEmailDisplay(email)}</a>
 ))}</span>
 </div>
 </div>
@@ -428,22 +428,35 @@ export function HomePage({ settings }: { settings: PublicSiteBundle }) {
 </button>
 </div>
 
-<footer style={{borderTop: "1px solid #1A2030"}}>
-<div style={{maxWidth: "1240px", margin: "0 auto", padding: "56px 32px 40px", display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "40px"}}>
-<div style={{flex: "1 1 320px"}}>
-<a href="/#top" className="pt-brand-link" style={{display: "inline-flex", textDecoration: "none"}}>
-<BrandLogo size="footer" />
-</a>
-<p style={{margin: "10px 0 0", color: "#9AA3B5", fontSize: "15px", lineHeight: "1.6"}}>Customer Success for Short-Term and Vacation Rental Property Managers. Watch them live.</p>
+<footer className="pt-site-footer">
+<div className="pt-footer-inner">
+<div className="pt-footer-top">
+<span className="pt-footer-copy">© 2026 Pryme Teams</span>
+<div className="pt-footer-meta">
+<a href="/privacy">Privacy</a>
+<span className="pt-footer-sep" aria-hidden="true">·</span>
+<a href="/terms">Terms</a>
+<span className="pt-footer-sep" aria-hidden="true">·</span>
+{settings.contactEmails.map((email, i) => (
+<span key={email} className="pt-footer-email-wrap">
+{i > 0 ? <span className="pt-footer-sep" aria-hidden="true">·</span> : null}
+<a href={`mailto:${email}`}>{formatContactEmailDisplay(email)}</a>
+</span>
+))}
 </div>
-<div style={{display: "flex", flexWrap: "wrap", gap: "64px", fontSize: "15px"}}>
-<div style={{display: "flex", flexDirection: "column", gap: "10px"}}><span style={{color: "#8A93A6", fontSize: "13px", letterSpacing: "1px"}}>COMPANY</span><a href="#how" style={{color: "#C3CADA", textDecoration: "none"}}>How it Works</a><a href="#live" style={{color: "#C3CADA", textDecoration: "none"}}>Live View</a><a href="#included" style={{color: "#C3CADA", textDecoration: "none"}}>What you Get</a><a href="#pricing" style={{color: "#C3CADA", textDecoration: "none"}}>Pricing</a><a href="#faq" style={{color: "#C3CADA", textDecoration: "none"}}>FAQ</a><a href="/talent" style={{color: "#C3CADA", textDecoration: "none"}}>Talent</a><a href="/privacy" style={{color: "#C3CADA", textDecoration: "none"}}>Privacy</a><a href="/terms" style={{color: "#C3CADA", textDecoration: "none"}}>Terms</a><a href="/admin/login" style={{color: "#C3CADA", textDecoration: "none"}}>Admin</a></div>
-<div style={{display: "flex", flexDirection: "column", gap: "10px"}}><span style={{color: "#8A93A6", fontSize: "13px", letterSpacing: "1px"}}>CONTACT</span>{settings.contactEmails.map((email) => (
-<a key={email} href={`mailto:${email}`} style={{color: "#C3CADA", textDecoration: "none"}}>{email}</a>
-))}</div>
 </div>
+<div className="pt-footer-rule" aria-hidden="true" />
+<nav className="pt-footer-nav" aria-label="Footer">
+<a href="#how">How it Works</a>
+<a href="#live">Live View</a>
+<a href="#included">What you Get</a>
+<a href="#pricing">Pricing</a>
+<a href="#faq">FAQ</a>
+<a href="/talent">Talent</a>
+<a href="/admin/login">Admin</a>
+</nav>
+<div className="pt-footer-watermark" aria-hidden="true">pryme</div>
 </div>
-<div style={{maxWidth: "1240px", margin: "0 auto", padding: "0 32px 40px", color: "#8A93A6", fontSize: "13px"}}>© 2026 Pryme Teams. All Rights reserved.</div>
 </footer>
 </div>
 
