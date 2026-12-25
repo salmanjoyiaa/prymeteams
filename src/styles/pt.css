@@ -389,6 +389,18 @@ footer a:hover{color:#EEF1F7 !important}
 }
 #faq a:hover{color:var(--pt-accent-hover)}
 
+#contact a.pt-email-row{
+  transition:background-color 160ms var(--pt-ease-out), transform 160ms var(--pt-ease-out);
+}
+#contact a.pt-email-row .pt-email-arrow{
+  opacity:0.45;
+  transition:transform 160ms var(--pt-ease-out), opacity 160ms var(--pt-ease-out);
+}
+#contact a.pt-email-row:hover{background-color:rgba(255,255,255,0.6) !important}
+#contact a.pt-email-row:hover .pt-email-arrow{opacity:1;transform:translateX(3px)}
+#contact a.pt-email-row:active{transform:scale(0.98)}
+#contact a.pt-email-row:focus-visible{outline:2px solid #07090F;outline-offset:2px}
+
 .pt-call-fab > button[data-action="toggle-call"],
 .pt-call-fab button[data-action="toggle-call"]{
   transition:
