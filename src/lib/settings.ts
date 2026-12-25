@@ -10,6 +10,15 @@ export function formatContactEmailDisplay(email: string) {
   return email.charAt(0).toUpperCase() + email.slice(1);
 }
 
+/** Public phone line shown in the footer and call CTAs, day and after hours. */
+export const CONTACT_PHONE = "(878) 786-5854";
+
+/** Build a tel: link, adding the US country code to bare 10-digit numbers. */
+export function telHref(phone: string) {
+  const digits = phone.replace(/[^+0-9]/g, "");
+  return `tel:${/^\d{10}$/.test(digits) ? `+1${digits}` : digits}`;
+}
+
 export type SiteSettingsPublic = {
   contactEmail: string;
   contactEmails: readonly string[];
@@ -42,8 +51,8 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsPublic = {
 };
 
 export const DEFAULT_CALL_SETTINGS: CallSettings = {
-  phone: "[PHONE NUMBER]",
-  afterPhone: "[AFTER-HOURS NUMBER]",
+  phone: CONTACT_PHONE,
+  afterPhone: CONTACT_PHONE,
   hoursLabel: "Mon–Fri · 9am–6pm ET",
   timeZone: "America/New_York",
   openHour: 9,
@@ -92,8 +101,8 @@ export function normalizeSettings(
       DEFAULT_SITE_SETTINGS.discoveryUrl,
     ),
     call: {
-      phone: resolved(row?.phone, DEFAULT_CALL_SETTINGS.phone),
-      afterPhone: resolved(row?.after_phone, DEFAULT_CALL_SETTINGS.afterPhone),
+      phone: CONTACT_PHONE,
+      afterPhone: CONTACT_PHONE,
       hoursLabel: resolved(row?.hours_label, DEFAULT_CALL_SETTINGS.hoursLabel),
       timeZone:
         row?.call_timezone?.trim() || DEFAULT_CALL_SETTINGS.timeZone,

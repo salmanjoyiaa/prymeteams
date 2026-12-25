@@ -1,11 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import type { CallSettings } from "@/lib/settings";
-
-function telHref(n: string) {
-  return `tel:${String(n).replace(/[^+0-9]/g, "")}`;
-}
+import { telHref, type CallSettings } from "@/lib/settings";
 
 function isOpenNow(config: CallSettings) {
   if (typeof window === "undefined") return true;

@@ -35,7 +35,7 @@ After login at `/admin/settings`, set:
 - buy-out terms
 - discovery URL (must be relative `/…`, `https://…`, or `mailto:`)
 
-Call-widget placeholders (`[PHONE NUMBER]`, after-hours line, hours label / timezone) are defined in code defaults and optional `site_settings` columns when your private schema includes them. Preview open/after UI with `?call=open` or `?call=after`.
+The public phone number is `CONTACT_PHONE` in `src/lib/settings.ts` (used day and after hours; it overrides the `site_settings` phone columns). Hours label / timezone come from code defaults and optional `site_settings` columns when your private schema includes them. Preview open/after UI with `?call=open` or `?call=after`.
 
 Homepage revalidates on save. Footer **Admin** links to `/admin/login`.
 
